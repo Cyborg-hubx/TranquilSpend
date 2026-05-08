@@ -1,0 +1,183 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TranquilSpend - Expense History</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Inter:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: "#4a6549",
+              surface: "#faf9f5",
+              "on-surface": "#1a1c1a",
+              "on-surface-variant": "#434841",
+              "surface-container-low": "#f4f4ef",
+              "surface-container-lowest": "#ffffff",
+              "primary-container": "#8ba888",
+              "on-primary-container": "#243d24",
+              error: "#ba1a1a",
+              secondary: "#545f72",
+            },
+            fontFamily: {
+              "display-lg": ["Outfit"],
+              "headline-md": ["Outfit"],
+              "body-md": ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+      .icon-fill {
+        font-variation-settings:
+          "FILL" 1,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 24;
+      }
+    </style>
+  </head>
+  <body class="bg-surface text-on-surface font-body-md min-h-screen">
+    <header
+      class="md:hidden fixed top-0 w-full z-50 flex justify-between items-center px-4 py-3 bg-surface border-b border-surface-container h-[64px]"
+    >
+      <div class="flex items-center gap-3">
+        <button id="menu-toggle" class="material-symbols-outlined p-2">
+          menu
+        </button>
+        <span class="font-display-lg text-primary text-xl font-bold"
+          >TranquilSpend</span
+        >
+      </div>
+      <img
+        id="mobile-avatar"
+        class="w-8 h-8 rounded-full border border-surface-variant"
+        src="https://via.placeholder.com/150"
+      />
+    </header>
+
+    <div
+      id="nav-overlay"
+      class="fixed inset-0 bg-black/20 backdrop-blur-sm z-50 hidden transition-opacity duration-300"
+    ></div>
+
+    <nav
+      id="side-nav"
+      class="fixed left-0 top-0 h-full w-[280px] bg-surface-container-low border-r border-outline-variant p-md flex flex-col z-[70] transition-transform duration-300 -translate-x-full md:translate-x-0"
+    >
+      <div class="md:hidden flex justify-end mb-4">
+        <button
+          id="menu-close"
+          class="material-symbols-outlined text-on-surface-variant p-2"
+        >
+          close
+        </button>
+      </div>
+
+      <div class="flex items-center gap-4 mb-xl px-2">
+        <div
+          class="w-12 h-12 rounded-full bg-surface-variant overflow-hidden shadow-sm"
+        >
+          <img
+            id="user-avatar"
+            class="w-full h-full object-cover"
+            src="https://via.placeholder.com/150"
+          />
+        </div>
+        <div>
+          <h1
+            class="font-display-lg text-primary text-xl font-bold leading-none"
+          >
+            TranquilSpend
+          </h1>
+          <p class="text-[12px] text-on-surface-variant mt-1">
+            Financial Peace
+          </p>
+        </div>
+      </div>
+
+      <ul class="flex flex-col gap-4 flex-grow">
+        <li>
+          <a
+            class="flex items-center gap-4 text-on-surface-variant p-4 hover:bg-surface-container-high rounded-xl transition-all"
+            href="daily_dashboard.html"
+            ><span class="material-symbols-outlined">dashboard</span
+            >Dashboard</a
+          >
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-4 bg-primary-container text-on-primary-container rounded-xl p-4 font-bold shadow-sm"
+            href="expense_history.html"
+            ><span class="material-symbols-outlined icon-fill">history</span
+            >History</a
+          >
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-4 text-on-surface-variant p-4 hover:bg-surface-container-high rounded-xl transition-all"
+            href="goals.html"
+            ><span class="material-symbols-outlined">track_changes</span
+            >Goals</a
+          >
+        </li>
+        <li>
+          <a
+            class="flex items-center gap-4 text-on-surface-variant p-4 hover:bg-surface-container-high rounded-xl transition-all"
+            href="settings.html"
+            ><span class="material-symbols-outlined">settings</span>Settings</a
+          >
+        </li>
+      </ul>
+
+      <button
+        id="logout-btn"
+        class="mt-auto pt-6 border-t border-outline-variant flex items-center gap-4 text-on-surface-variant p-4 hover:bg-error-container hover:text-error transition-colors rounded-xl"
+      >
+        <span class="material-symbols-outlined">logout</span>
+        <span class="font-bold">Log out</span>
+      </button>
+    </nav>
+
+    <main class="md:ml-[280px] pt-[84px] md:pt-lg px-4 md:px-lg pb-xl">
+      <div class="max-w-4xl mx-auto py-lg md:py-xl">
+        <header class="mb-lg">
+          <h1 class="font-display-lg text-display-lg text-on-surface mb-xs">
+            Expense History
+          </h1>
+          <p class="font-body-md text-body-md text-on-surface-variant">
+            Reviewing your gentle steps from the last 7 days.
+          </p>
+        </header>
+
+        <div id="history-container" class="flex flex-col gap-lg">
+          <div class="py-xl text-center">
+            <p class="text-on-surface-variant animate-pulse">
+              Gathering your history...
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="history.js"></script>
+  </body>
+</html>

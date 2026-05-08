@@ -1,0 +1,290 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>TranquilSpend - Onboarding</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script type="module">
+      import { db, auth } from "./auth.js";
+      import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+      import {
+        doc,
+        getDoc,
+      } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+          // 1. If not logged in, send to login page
+          window.location.href = "login.html";
+        } else {
+          // 2. Check if a budget config already exists for this UID
+          const settingsRef = doc(db, "userConfigs", user.uid);
+          const settingsSnap = await getDoc(settingsRef);
+
+          if (settingsSnap.exists()) {
+            // 3. User found! Skip onboarding and go straight to the dashboard
+            window.location.href = "daily_dashboard.html";
+          } else {
+            // 4. No budget found: Reveal the onboarding form
+            document.body.style.display = "flex";
+          }
+        }
+      });
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;family=Inter:wght@400;500&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary": "#ffffff",
+              outline: "#737970",
+              primary: "#4a6549",
+              "surface-variant": "#e3e3de",
+              "inverse-primary": "#b0cfad",
+              "on-primary-fixed-variant": "#334d33",
+              "surface-tint": "#4a6549",
+              "secondary-container": "#d5e0f7",
+              "on-tertiary-container": "#31383e",
+              "on-surface": "#1a1c1a",
+              "on-error": "#ffffff",
+              surface: "#faf9f5",
+              "secondary-fixed-dim": "#bcc7dd",
+              "inverse-on-surface": "#f1f1ec",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed": "#d8e3fa",
+              "surface-container-low": "#f4f4ef",
+              "on-background": "#1a1c1a",
+              "surface-container-high": "#e9e8e4",
+              "surface-container": "#efeeea",
+              "on-primary-fixed": "#07200b",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-fixed-variant": "#41474e",
+              "surface-dim": "#dadad6",
+              secondary: "#545f72",
+              "on-primary-container": "#243d24",
+              "on-secondary-container": "#586377",
+              "surface-container-highest": "#e3e3de",
+              "on-error-container": "#93000a",
+              "primary-container": "#8ba888",
+              "on-secondary-fixed-variant": "#3c475a",
+              "surface-bright": "#faf9f5",
+              "primary-fixed-dim": "#b0cfad",
+              tertiary: "#595f66",
+              background: "#faf9f5",
+              "on-secondary": "#ffffff",
+              "inverse-surface": "#2f312e",
+              "primary-fixed": "#ccebc7",
+              "tertiary-fixed": "#dde3eb",
+              "tertiary-fixed-dim": "#c1c7cf",
+              "outline-variant": "#c3c8bf",
+              "on-surface-variant": "#434841",
+              "on-tertiary-fixed": "#161c22",
+              error: "#ba1a1a",
+              "error-container": "#ffdad6",
+              "tertiary-container": "#9ba1a8",
+              "on-secondary-fixed": "#111c2c",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              sm: "12px",
+              "container-margin": "20px",
+              xs: "4px",
+              base: "8px",
+              gutter: "16px",
+              md: "24px",
+              xl: "64px",
+              lg: "40px",
+            },
+            fontFamily: {
+              "display-lg": ["Outfit"],
+              "headline-md": ["Outfit"],
+              "body-md": ["Inter"],
+              "body-lg": ["Inter"],
+              "label-sm": ["Inter"],
+            },
+            fontSize: {
+              "display-lg": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "500",
+                },
+              ],
+              "body-md": [
+                "16px",
+                {
+                  lineHeight: "24px",
+                  letterSpacing: "0",
+                  fontWeight: "400",
+                },
+              ],
+              "body-lg": [
+                "18px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "0",
+                  fontWeight: "400",
+                },
+              ],
+              "label-sm": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.02em",
+                  fontWeight: "500",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #faf9f5; /* surface */
+      }
+      .soft-shadow {
+        box-shadow: 0px 10px 30px rgba(74, 85, 104, 0.04);
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen flex items-center justify-center p-container-margin text-on-surface"
+  >
+    <main class="w-full max-w-md">
+      <!-- Brand / Header -->
+      <div class="text-center mb-lg">
+        <h1 class="font-display-lg text-display-lg text-primary mb-xs">
+          TranquilSpend
+        </h1>
+        <p class="font-body-md text-body-md text-secondary">
+          Financial Wellness through Tranquility
+        </p>
+      </div>
+      <!-- Setup Card -->
+      <div
+        class="bg-surface-container-lowest rounded-xl p-md soft-shadow border border-outline-variant"
+      >
+        <div class="mb-lg text-center">
+          <span
+            class="material-symbols-outlined text-primary mb-sm"
+            style="font-size: 48px; font-variation-settings: &quot;FILL&quot; 0"
+            >psychiatry</span
+          >
+          <h2 class="font-headline-md text-headline-md text-on-surface mb-xs">
+            Welcome
+          </h2>
+          <p class="font-body-sm text-body-md text-on-surface-variant">
+            Let's set a gentle baseline for your daily finances. You can always
+            adjust this later.
+          </p>
+        </div>
+        <form class="space-y-md">
+          <!-- Daily Budget Input -->
+          <div>
+            <label
+              class="block font-label-sm text-label-sm text-tertiary mb-xs"
+              for="daily-budget"
+              >Daily Budget</label
+            >
+            <div class="relative">
+              <div
+                class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none"
+              >
+                <span class="font-body-lg text-body-lg text-secondary">₱</span>
+              </div>
+              <input
+                class="w-full pl-xl pr-sm py-sm bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none h-12"
+                id="daily-budget"
+                name="daily-budget"
+                placeholder="50.00"
+                type="number"
+              />
+            </div>
+            <p
+              class="mt-xs font-label-sm text-label-sm text-on-surface-variant"
+            >
+              What feels like a comfortable daily spending limit?
+            </p>
+          </div>
+          <!-- Daily Savings Goal Input -->
+          <div>
+            <label
+              class="block font-label-sm text-label-sm text-tertiary mb-xs"
+              for="daily-savings"
+              >Daily Savings Goal</label
+            >
+            <div class="relative">
+              <div
+                class="absolute inset-y-0 left-0 pl-sm flex items-center pointer-events-none"
+              >
+                <span class="font-body-lg text-body-lg text-secondary">₱</span>
+              </div>
+              <input
+                class="w-full pl-xl pr-sm py-sm bg-surface-container-low border border-outline-variant rounded-lg font-body-lg text-body-lg text-on-surface focus:bg-surface-container-lowest focus:border-primary focus:ring-1 focus:ring-primary transition-colors outline-none h-12"
+                id="daily-savings"
+                name="daily-savings"
+                placeholder="10.00"
+                type="number"
+              />
+            </div>
+            <p
+              class="mt-xs font-label-sm text-label-sm text-on-surface-variant"
+            >
+              Even a small daily goal builds lasting peace of mind.
+            </p>
+          </div>
+          <!-- Submit Button -->
+          <div class="pt-sm">
+            <button
+              class="w-full h-12 bg-primary text-on-primary font-body-md text-body-md rounded-lg flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all"
+              type="button"
+              id="start-tracking-btn"
+            >
+              Start Tracking
+              <span class="material-symbols-outlined" style="font-size: 20px"
+                >arrow_forward</span
+              >
+            </button>
+          </div>
+        </form>
+      </div>
+      <!-- Footer Note -->
+      <div class="mt-md text-center">
+        <p class="font-label-sm text-label-sm text-secondary">
+          Your data remains private and secure.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="index.js"></script>
+  </body>
+</html>

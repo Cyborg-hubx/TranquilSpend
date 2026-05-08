@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TranquilSpend - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-[#faf9f5] min-h-screen flex flex-col items-center justify-center p-6"
+  >
+    <div class="w-full max-w-md text-center">
+      <h1 class="text-[#4a6549] font-['Outfit'] text-4xl font-bold mb-2">
+        TranquilSpend
+      </h1>
+      <p class="text-[#545f72] font-['Inter'] mb-8">
+        Financial Wellness through Tranquility
+      </p>
+
+      <div class="bg-white p-8 rounded-2xl shadow-sm border border-[#e3e3de]">
+        <h2 class="text-[#1a1c1a] text-xl font-semibold mb-6">Welcome Back</h2>
+
+        <button
+          id="google-login-btn"
+          class="w-full flex items-center justify-center gap-3 bg-white border border-[#c3c8bf] py-3 px-4 rounded-xl hover:bg-[#f4f4ef] transition-all font-medium text-[#1a1c1a]"
+        >
+          <img
+            src="https://developers.google.com/static/identity/images/g-logo.png"
+            width="20"
+            height="20"
+            alt="Google Logo"
+          />
+          Continue with Google
+        </button>
+      </div>
+    </div>
+
+    <script type="module">
+      import { auth, provider } from "./auth.js";
+      import { signInWithPopup } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+      document
+        .getElementById("google-login-btn")
+        .addEventListener("click", () => {
+          signInWithPopup(auth, provider)
+            .then((result) => {
+              // Redirect to your onboarding/setup page
+              window.location.href = "index.html";
+            })
+            .catch((error) => {
+              console.error("Login failed:", error);
+              alert("Authentication failed. Please try again.");
+            });
+        });
+    </script>
+  </body>
+</html>
